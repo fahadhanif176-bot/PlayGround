@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DOOM'BURB</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="title" class="panel">
+    <div class="eyebrow">WELCOME TO</div>
+    <h1>DOOM<span>’</span>BURB</h1>
+    <div class="subtitle">EVERY HOUSE IS HELL</div>
+    <button id="play">ENTER THE NEIGHBORHOOD</button>
+    <div class="keys"><b>WASD</b> MOVE &nbsp; <b>MOUSE</b> LOOK &nbsp; <b>CLICK</b> SHOOT &nbsp; <b>E</b> ENTER / EXIT</div>
+  </div>
+
+  <div id="hud">
+    <div class="logo">DOOM’BURB</div>
+    <div class="stats">
+      <div><small>AMMO</small><strong id="ammo">24</strong></div>
+      <div><small>HEALTH</small><strong id="health">100%</strong></div>
+      <div><small>AREAS</small><strong id="areas">0/3</strong></div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="prompt"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="mobile">
+    <div id="stick"><div id="nub"></div></div>
+    <button id="lookpad" aria-label="look"></button>
+    <button id="shoot" aria-label="shoot">FIRE</button>
+    <button id="use" aria-label="use">USE</button>
+  </div>
+
+  <div id="map">
+    <div class="maptitle">DUSKHOLLOW ESTATES</div>
+    <canvas id="minimap" width="150" height="150"></canvas>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111d" />
+  <title>Ultimate Street Racing 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="scene"></canvas>
+    <div class="vignette"></div>
+    <div id="loading" class="loading"><span class="loader"></span><span>BUILDING YOUR CITY</span></div>
+
+    <section id="menu" class="screen">
+      <div class="topbar"><div class="brand-mark">UR<span>3D</span></div><div class="top-label">STREET RACING <i>•</i> EST. 2025</div><button id="menuSound" class="icon-btn" aria-label="Toggle sound">♫</button></div>
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE CITY IS YOURS</div><h1>OWN THE<br><em>STREETS.</em></h1><p>Open roads. No limits. Your legend starts at the green light.</p>
+        <div class="hero-actions"><button id="playBtn" class="primary-btn"><span>START DRIVING</span><b>↗</b></button><button id="garageBtn" class="secondary-btn"><span class="garage-icon">◈</span> GARAGE</button></div>
+        <div class="quick-stats"><div><b>15</b><span>EXOTIC RIDES</span></div><i></i><div><b>∞</b><span>OPEN CITY</span></div><i></i><div><b>24<span>/7</span></b><span>YOUR RULES</span></div></div>
+      </div>
+      <div class="hero-car-label"><span class="car-number">01</span><div><b id="menuCarName">VORTEX GT</b><small>URBAN HYPERSPORT</small></div><span class="hero-line"></span></div>
+      <div class="menu-bottom"><span>WASD / ARROWS TO DRIVE</span><span class="bottom-center">DAYLIGHT DISTRICT <i>•</i> 24°C</span><span>SCROLL LESS. DRIVE MORE.</span></div>
+      <div class="menu-nav"><button id="menuSettings" class="text-btn">SETTINGS <span>↗</span></button><button id="exitBtn" class="text-btn">EXIT <span>×</span></button></div>
+    </section>
+
+    <section id="garage" class="overlay hidden">
+      <div class="panel-top"><div><div class="eyebrow">YOUR COLLECTION</div><h2>THE GARAGE</h2></div><button class="close-btn" data-close>×</button></div>
+      <div class="garage-preview"><div class="preview-glow"></div><div class="garage-car-tag"><span id="carIndex">01 / 15</span><b id="garageCarName">VORTEX GT</b><small id="garageCarType">URBAN HYPERSPORT</small></div>
+        <div class="car-arrows"><button id="prevCar">‹</button><button id="nextCar">›</button></div>
+      </div>
+      <div class="garage-info"><div class="stat-row"><span>TOP SPEED</span><div class="stat-track"><i id="statSpeed"></i></div><b id="speedStat">210</b></div><div class="stat-row"><span>ACCELERATION</span><div class="stat-track"><i id="statAccel"></i></div><b id="accelStat">92</b></div><div class="stat-row"><span>HANDLING</span><div class="stat-track"><i id="statHandle"></i></div><b id="handleStat">88</b></div></div>
+      <div class="paint-row"><span>PAINT FINISH</span><div id="paintSwatches"></div></div>
+      <button id="driveCarBtn" class="primary-btn full-btn"><span>TAKE THIS RIDE</span><b>↗</b></button>
+    </section>
+
+    <section id="settings" class="overlay hidden">
+      <div class="panel-top"><div><div class="eyebrow">MAKE IT YOURS</div><h2>SETTINGS</h2></div><button class="close-btn" data-close>×</button></div>
+      <div class="settings-list"><label><span><b>Music</b><small>Original night-drive mix</small></span><input id="musicToggle" type="checkbox" checked><i class="switch"></i></label><label><span><b>Engine audio</b><small>Adaptive engine sound</small></span><input id="engineToggle" type="checkbox" checked><i class="switch"></i></label><label><span><b>Night driving</b><small>City lights & headlights</small></span><input id="nightToggle" type="checkbox"><i class="switch"></i></label><div class="setting-choice"><span><b>Race route</b><small>Choose your city circuit</small></span><select id="routeSelect"><option value="0">Downtown Sprint</option><option value="1">Harbor Run</option><option value="2">Neon Loop</option></select></div></div>
+      <p class="settings-note">Tip: Hold <b>SPACE</b> while steering to slide through corners. Tap N to toggle nitro.</p>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="hud-top"><button id="pauseBtn" class="pause-btn"><span>Ⅱ</span></button><div class="race-info"><span class="live-dot"></span><div><b id="routeName">DOWNTOWN SPRINT</b><small>STREET CIRCUIT <i>•</i> <span id="raceClock">00:00</span></small></div></div><button id="nightBtn" class="night-btn">☼ <span>DAY</span></button></div>
+      <div class="mission-card"><div class="mission-icon">⌖</div><div><small>NEXT CHECKPOINT</small><b id="checkpointText">01 <i>/</i> 06</b></div><span id="checkpointDistance">180 m</span></div>
+      <div class="map-box"><canvas id="minimap" width="180" height="180"></canvas><span class="map-label">N</span></div>
+      <div class="speed-wrap"><div class="speed-ring"><svg viewBox="0 0 120 120"><circle class="speed-bg" cx="60" cy="60" r="50"/><circle id="speedArc" class="speed-arc" cx="60" cy="60" r="50"/></svg><div class="speed-number"><b id="speedValue">0</b><small>MPH</small></div></div><div class="gear"><small>GEAR</small><b id="gearValue">1</b></div></div>
+      <div class="nitro-meter"><div class="nitro-title"><span>⚡ NITRO</span><b id="nitroPercent">100%</b></div><div class="nitro-track"><i id="nitroFill"></i></div></div>
+      <div id="toast" class="toast"></div>
+      <div class="touch-controls"><button class="touch-btn steer" data-control="left">‹</button><button class="touch-btn brake" data-control="brake">BRAKE</button><button class="touch-btn nitro" data-control="nitro">⚡</button><button class="touch-btn steer" data-control="right">›</button><button class="touch-btn gas" data-control="gas">GO</button></div>
+      <div class="keyboard-hint">WASD <i>OR</i> ARROWS <span>•</span> SPACE DRIFT <span>•</span> N NITRO</div>
+    </section>
+
+    <section id="pauseScreen" class="overlay pause-panel hidden">
+      <div class="eyebrow">TAKE A BREATHER</div><h2>RACE PAUSED</h2><p>The city isn't going anywhere.</p><button id="resumeBtn" class="primary-btn full-btn"><span>BACK TO THE ROAD</span><b>↗</b></button><button id="pauseGarageBtn" class="secondary-btn full-secondary">CHANGE YOUR RIDE</button><button id="mainMenuBtn" class="text-btn back-menu">MAIN MENU</button>
+    </section>
+    <div class="completion hidden" id="completion"><div class="eyebrow">CHECKPOINT CLEARED</div><b>KEEP IT MOVING</b><span>Route complete — resetting city run</span></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
